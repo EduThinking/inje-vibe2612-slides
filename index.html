@@ -4,350 +4,600 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>바이브코딩으로 나만의 웹페이지와 웹앱 만들기</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/theme/black.css">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --r-background-color: #1a1a2e;
-            --r-main-font: 'Noto Sans KR', sans-serif;
-            --r-heading-font: 'Noto Sans KR', sans-serif;
-            --r-main-color: #eee;
-            --r-heading-color: #fff;
-            --r-link-color: #FFD700;
-        }
-        .reveal {
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
             font-family: 'Noto Sans KR', sans-serif;
+            background: #1e3a5f;
+            color: white;
+            overflow: hidden;
         }
-        .reveal h1, .reveal h2, .reveal h3 {
-            font-family: 'Noto Sans KR', sans-serif;
-            font-weight: 900;
-            text-transform: none;
-        }
-        .reveal h1 {
-            font-size: 2.5em;
-        }
-        .reveal h2 {
-            font-size: 1.8em;
-        }
-        .reveal .slide-background {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        }
-        .highlight {
-            background: linear-gradient(90deg, #FFD700, #FFA500);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .badge {
-            display: inline-block;
-            background: rgba(255,255,255,0.2);
-            padding: 10px 24px;
-            border-radius: 50px;
-            font-size: 0.6em;
-            margin-bottom: 20px;
-        }
-        .step-number {
-            display: inline-flex;
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(135deg, #FFD700, #FFA500);
-            color: #1a1a2e;
-            border-radius: 50%;
-            align-items: center;
-            justify-content: center;
-            font-weight: 900;
-            font-size: 1.5em;
-            margin-bottom: 20px;
-        }
-        .code-box {
-            background: rgba(0,0,0,0.4);
-            border-radius: 12px;
-            padding: 20px 30px;
-            font-size: 0.7em;
-            text-align: left;
-            margin: 20px auto;
-            max-width: 800px;
-            border-left: 4px solid #FFD700;
-        }
-        .code-box code {
-            color: #98FB98;
-            font-family: 'Consolas', monospace;
-        }
-        .info-grid {
+        
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
             display: flex;
-            gap: 20px;
+            transition: transform 0.5s ease;
+        }
+        
+        .slide {
+            min-width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
             justify-content: center;
-            margin-top: 30px;
-        }
-        .info-card {
-            background: rgba(255,255,255,0.1);
-            padding: 20px 30px;
-            border-radius: 16px;
-            backdrop-filter: blur(10px);
-        }
-        .info-card .label {
-            font-size: 0.6em;
-            opacity: 0.8;
-        }
-        .info-card .value {
-            font-size: 1.2em;
-            font-weight: 700;
-        }
-        .reveal ul {
-            list-style: none;
-            padding: 0;
-        }
-        .reveal ul li {
-            margin: 15px 0;
-            padding-left: 30px;
+            padding: 60px 80px;
             position: relative;
         }
-        .reveal ul li::before {
-            content: '→';
-            position: absolute;
+        
+        /* Progress bar */
+        .progress-container {
+            position: fixed;
+            top: 0;
             left: 0;
-            color: #FFD700;
+            right: 0;
+            height: 4px;
+            background: rgba(255,255,255,0.2);
+            z-index: 1000;
         }
-        .cta-button {
-            display: inline-block;
-            background: white;
-            color: #667eea;
-            padding: 15px 40px;
-            border-radius: 50px;
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #4facfe, #00f2fe);
+            transition: width 0.3s ease;
+        }
+        
+        /* Navigation */
+        .nav-controls {
+            position: fixed;
+            top: 20px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+        
+        .nav-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .nav-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        .slide-counter {
+            position: fixed;
+            top: 25px;
+            left: 30px;
+            font-size: 14px;
+            opacity: 0.7;
+            z-index: 1000;
+        }
+        
+        /* Typography */
+        h1 {
+            font-size: clamp(36px, 5vw, 64px);
+            font-weight: 900;
+            line-height: 1.3;
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            font-size: clamp(28px, 4vw, 48px);
+            font-weight: 900;
+            line-height: 1.3;
+            margin-bottom: 25px;
+        }
+        
+        h3 {
+            font-size: clamp(20px, 2.5vw, 32px);
             font-weight: 700;
-            text-decoration: none;
-            margin-top: 20px;
+            margin-bottom: 20px;
+            color: #4facfe;
         }
+        
+        p {
+            font-size: clamp(16px, 2vw, 24px);
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+        
+        .highlight {
+            color: #4facfe;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: rgba(79, 172, 254, 0.3);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(79, 172, 254, 0.5);
+        }
+        
+        /* Code/Prompt boxes */
+        .prompt-box {
+            background: rgba(0, 0, 0, 0.4);
+            border-left: 4px solid #4facfe;
+            padding: 25px 30px;
+            border-radius: 0 12px 12px 0;
+            margin: 20px 0;
+            font-size: clamp(14px, 1.5vw, 20px);
+            line-height: 1.8;
+            max-width: 900px;
+        }
+        
+        .prompt-box code {
+            color: #98FB98;
+            font-family: 'Consolas', 'Monaco', monospace;
+            white-space: pre-wrap;
+        }
+        
+        /* Callout */
+        .callout {
+            background: rgba(255, 215, 0, 0.15);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            padding: 20px 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            max-width: 800px;
+        }
+        
+        .callout::before {
+            content: '💡';
+            margin-right: 10px;
+        }
+        
+        /* Two column layout */
         .two-col {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 40px;
-            text-align: left;
+            align-items: center;
         }
-        .emoji-big {
-            font-size: 3em;
+        
+        /* Step indicator */
+        .step-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            border-radius: 50%;
+            font-weight: 900;
+            font-size: 24px;
             margin-bottom: 20px;
         }
-        .reveal .progress {
-            background: rgba(255,255,255,0.2);
-            height: 4px;
+        
+        /* Lists */
+        ul {
+            list-style: none;
+            padding-left: 0;
         }
-        .reveal .progress span {
-            background: linear-gradient(90deg, #FFD700, #FFA500);
+        
+        ul li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            font-size: clamp(16px, 1.8vw, 22px);
+        }
+        
+        ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #4facfe;
+        }
+        
+        /* Color backgrounds */
+        .bg-blue { background: linear-gradient(135deg, #1e3a5f 0%, #2d5a87 100%); }
+        .bg-purple { background: linear-gradient(135deg, #4a1a6b 0%, #6b2d8a 100%); }
+        .bg-green { background: linear-gradient(135deg, #1a4a3a 0%, #2d6b5a 100%); }
+        .bg-dark { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); }
+        
+        /* Mobile */
+        @media (max-width: 768px) {
+            .slide { padding: 40px 30px; }
+            .two-col { grid-template-columns: 1fr; }
+            .nav-controls { right: 15px; }
+            .slide-counter { left: 15px; }
         }
     </style>
 </head>
 <body>
-    <div class="reveal">
-        <div class="slides">
-            <!-- 타이틀 슬라이드 -->
-            <section>
-                <div class="badge">🚀 2026년 12월 12일 인제군청</div>
-                <h1><span class="highlight">바이브코딩</span>으로<br>나만의 웹페이지와<br>웹앱 만들기</h1>
-                <p style="opacity: 0.8; margin-top: 30px;">AI와 대화하면서 코딩 없이 웹사이트를 만들어보세요</p>
-                <div class="info-grid">
-                    <div class="info-card">
-                        <div class="label">📅 일시</div>
-                        <div class="value">2026. 12. 12</div>
-                    </div>
-                    <div class="info-card">
-                        <div class="label">📍 장소</div>
-                        <div class="value">인제군청</div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 목차 -->
-            <section>
-                <h2>📚 오늘의 커리큘럼</h2>
-                <div class="two-col" style="font-size: 0.8em;">
-                    <ul>
-                        <li>Canvas로 앱 만들기</li>
-                        <li>나만의 웹사이트 기획</li>
-                        <li>디자인 참고사이트 활용</li>
-                        <li>섹션 추가 & 수정</li>
-                    </ul>
-                    <ul>
-                        <li>폰트 · 아이콘 · 이미지</li>
-                        <li>셀카 → 프로필 사진</li>
-                        <li>고객 문의 기능</li>
-                        <li>Netlify 배포</li>
-                    </ul>
-                </div>
-            </section>
-
-            <!-- Step 1 -->
-            <section>
-                <div class="step-number">1</div>
-                <h2>Canvas로 나만의 앱 만들기</h2>
-                <p>제미나이 Canvas를 활용해 웹사이트를 만드는 방법을 배웁니다</p>
-                <div class="emoji-big">🎨</div>
-            </section>
-
-            <!-- Step 2 -->
-            <section>
-                <div class="step-number">2</div>
-                <h2>나만의 웹사이트 기획하기</h2>
-                <p>프로필을 첨부하고 한 마디로 시작!</p>
-                <div class="code-box">
-                    <code>내가 제공한 데이터를 기반으로 1Page 회사 사이트를 만들고 싶어.<br>
-히어로섹션과 회사의 특징, 장점, 주요 콘텐츠, 고객사 등이 들어간 웹사이트를 만들어줘.</code>
-                </div>
-            </section>
-
-            <!-- Step 3 -->
-            <section>
-                <div class="step-number">3</div>
-                <h2>디자인 참고사이트 활용</h2>
-                <p>마음에 드는 디자인 이미지를 첨부하면<br>AI가 비슷하게 만들어줍니다</p>
-                <div class="code-box">
-                    <code>이 내용을 기반으로 원코드 홈페이지를 코딩해줘.<br>
-홈페이지 디자인은 첨부한 이미지를 참조해줘.</code>
-                </div>
-            </section>
-
-            <!-- Step 4 -->
-            <section>
-                <div class="step-number">4</div>
-                <h2>디자인과 스타일 수정하기</h2>
-                <div class="code-box">
-                    <code>웹사이트 디자인과 스타일을 첨부한 이미지처럼 바꿔줘.</code>
-                </div>
-                <div class="emoji-big">✨</div>
-            </section>
-
-            <!-- Step 5 -->
-            <section>
-                <div class="step-number">5</div>
-                <h2>섹션 추가하기</h2>
-                <p>고객 후기, 팀 구성 등 원하는 섹션을 대화로 추가</p>
-                <div class="code-box">
-                    <code>[섹션 이름] 섹션 아래에 고객사의 후기 섹션을 추가해줘.</code>
-                </div>
-                <div class="code-box">
-                    <code>[   ] 섹션 아래쪽에 팀 구성 섹션을 넣어줘. 우리 팀은 총 4명이야.</code>
-                </div>
-            </section>
-
-            <!-- Step 6 -->
-            <section>
-                <div class="step-number">6</div>
-                <h2>폰트 · 아이콘 변경</h2>
-                <div class="code-box">
-                    <code>OOO폰트로 바꿔줘.</code>
-                </div>
-                <div class="code-box">
-                    <code>아이콘을 바꿔줘.</code>
-                </div>
-                <p style="margin-top: 30px; opacity: 0.8;">구글 폰트 사이트에서 원하는 폰트 이름 찾기</p>
-            </section>
-
-            <!-- Step 7 -->
-            <section>
-                <div class="step-number">7</div>
-                <h2>이미지 등록하기</h2>
-                <ul style="text-align: left; max-width: 600px; margin: 0 auto;">
-                    <li>Unsplash에서 "퍼가기 → 직접 링크" 복사</li>
-                    <li>Canvas에 링크 붙여넣기</li>
-                </ul>
-                <div class="code-box">
-                    <code>이 사진을 [   ] 섹션 아래에 넣어줘.</code>
-                </div>
-            </section>
-
-            <!-- Step 8 -->
-            <section>
-                <div class="step-number">8</div>
-                <h2>셀카 → 전문 프로필 사진</h2>
-                <p>AI로 셀카를 스튜디오 촬영 느낌으로 변환!</p>
-                <div class="emoji-big">📸</div>
-                <p style="font-size: 0.7em; opacity: 0.8;">상세 프롬프트는 강의자료 참조</p>
-            </section>
-
-            <!-- Step 9 -->
-            <section>
-                <div class="step-number">9</div>
-                <h2>히어로 섹션 효과 추가</h2>
-                <div class="code-box">
-                    <code>히어로 섹션이 심심해. 화려한 효과가 없을까? 5개 정도 추천해줘.</code>
-                </div>
-                <div class="emoji-big">🌟</div>
-            </section>
-
-            <!-- Step 10 -->
-            <section>
-                <div class="step-number">10</div>
-                <h2>고객 문의 기능 추가</h2>
-                <div class="two-col" style="font-size: 0.8em;">
-                    <div>
-                        <h3 style="color: #FFD700;">방법 1</h3>
-                        <p>구글 Forms 설문 만들기<br>→ 버튼에 링크 연결</p>
-                    </div>
-                    <div>
-                        <h3 style="color: #FFD700;">방법 2</h3>
-                        <p>카카오톡 오픈 프로필<br>→ CTA 버튼 추가</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Step 11 -->
-            <section>
-                <div class="step-number">11</div>
-                <h2>카카오톡 연결하기</h2>
-                <div class="code-box">
-                    <code>나의 웹사이트 우측 하단에 카카오톡 문의하기 CTA 버튼을 만들어줘.<br>
-나의 카카오톡 링크는 "   "야.<br>
-카카오톡 버튼을 눌렀을 때 링크로 연결되게 해줘.</code>
-                </div>
-            </section>
-
-            <!-- Step 12 (선택) -->
-            <section>
-                <div class="badge">선택사항</div>
-                <h2>Resend로 이메일 발송</h2>
-                <p>교육 문의 폼 → 관리자 이메일로 자동 발송</p>
-                <ul style="text-align: left; max-width: 600px; margin: 20px auto; font-size: 0.8em;">
-                    <li>Resend 회원가입 (resend.com)</li>
-                    <li>API Keys → Create API Key</li>
-                    <li>생성된 키 복사해서 사용</li>
-                </ul>
-            </section>
-
-            <!-- Step 13 -->
-            <section>
-                <div class="step-number">13</div>
-                <h2>Netlify로 배포하기</h2>
-                <p>만든 웹사이트를 무료로 인터넷에 공개!</p>
-                <ul style="text-align: left; max-width: 600px; margin: 20px auto;">
-                    <li>제미나이에서 HTML 다운로드</li>
-                    <li>Netlify 가입 → 파일 업로드</li>
-                    <li>나만의 URL 완성!</li>
-                </ul>
-            </section>
-
-            <!-- 마무리 -->
-            <section>
-                <h2>🎉 수고하셨습니다!</h2>
-                <p style="font-size: 1.2em; margin: 30px 0;">강의자료 다시 보기</p>
-                <a href="https://bit.ly/inje-vibe2612" class="cta-button" target="_blank">
-                    bit.ly/inje-vibe2612
-                </a>
-                <p style="margin-top: 50px; opacity: 0.6; font-size: 0.7em;">© 2026 에듀씽킹랩</p>
-            </section>
-        </div>
+    <div class="progress-container">
+        <div class="progress-bar" id="progress"></div>
+    </div>
+    
+    <div class="slide-counter">
+        <span id="currentSlide">1</span> / <span id="totalSlides">30</span>
+    </div>
+    
+    <div class="nav-controls">
+        <button class="nav-btn" onclick="prevSlide()">←</button>
+        <button class="nav-btn" onclick="nextSlide()">→</button>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js"></script>
+    <div class="slide-container" id="slides">
+        
+        <!-- 1. 타이틀 -->
+        <section class="slide bg-blue">
+            <div class="badge">🚀 2026년 12월 12일 · 인제군청</div>
+            <h1><span class="highlight">바이브코딩</span>으로<br>나만의 웹페이지와<br>웹앱 만들기</h1>
+            <p>AI와 대화하면서 코딩 없이 웹사이트를 완성해보세요</p>
+            <p style="margin-top: 30px; opacity: 0.6;">← → 키로 슬라이드를 넘기세요</p>
+        </section>
+
+        <!-- 2. 목차 -->
+        <section class="slide bg-dark">
+            <h2>📚 오늘 배울 내용</h2>
+            <div class="two-col">
+                <ul>
+                    <li>Canvas로 나만의 앱 만들기</li>
+                    <li>PRD 문서 작성하기</li>
+                    <li>나만의 웹사이트 기획</li>
+                    <li>디자인 참고사이트 활용</li>
+                    <li>디자인·스타일 수정</li>
+                </ul>
+                <ul>
+                    <li>섹션 추가하기 (후기, 팀)</li>
+                    <li>폰트·아이콘 변경</li>
+                    <li>이미지 등록하기</li>
+                    <li>셀카 → 프로필 사진</li>
+                    <li>고객문의 & 배포</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 3. Canvas 소개 -->
+        <section class="slide bg-blue">
+            <div class="step-badge">1</div>
+            <h2>Canvas로 나만의 앱 만들기</h2>
+            <p>제미나이 Canvas를 활용해<br>웹사이트를 만드는 방법을 배웁니다</p>
+            <div class="callout">
+                예시: 제미나이로 만드는 나만의 웹사이트
+            </div>
+        </section>
+
+        <!-- 4. PRD -->
+        <section class="slide bg-green">
+            <h2>PRD (제품 요구사항 정의서)<br>문서 작성하기</h2>
+            <p>웹사이트를 만들기 전에<br>어떤 내용이 들어갈지 정리합니다</p>
+        </section>
+
+        <!-- 5. 웹사이트 기획 소개 -->
+        <section class="slide bg-blue">
+            <h3>(1) 나만의 웹사이트 기획하기</h3>
+            <h2>프로필을 첨부하고<br>Canvas 클릭!</h2>
+            <p>내가 가지고 있는 프로필을<br>첨부파일로 제공한 후 Canvas 클릭</p>
+        </section>
+
+        <!-- 6. 웹사이트 기획 프롬프트 -->
+        <section class="slide bg-dark">
+            <h3>웹사이트 기획 프롬프트</h3>
+            <div class="prompt-box">
+                <code>내가 제공한 데이터를 기반으로 1Page 회사 사이트를 만들고 싶어.
+
+히어로섹션과 회사의 특징, 장점, 주요 콘텐츠, 고객사 등이 들어간 웹사이트를 만들어줘.
+
+회사명은 OOO이야.</code>
+            </div>
+        </section>
+
+        <!-- 7. 디자인 참고사이트 -->
+        <section class="slide bg-blue">
+            <div class="step-badge">2</div>
+            <h2>디자인 참고사이트 활용</h2>
+            <p>마음에 드는 디자인 이미지를 첨부하면<br>AI가 비슷하게 만들어줍니다</p>
+        </section>
+
+        <!-- 8. 디자인 참고 프롬프트 -->
+        <section class="slide bg-dark">
+            <h3>디자인 참조 프롬프트</h3>
+            <div class="prompt-box">
+                <code>이 내용을 기반으로 원코드 홈페이지를 코딩해줘.
+
+홈페이지 디자인은 첨부한 이미지를 참조해줘.</code>
+            </div>
+        </section>
+
+        <!-- 9. 스타일 수정 -->
+        <section class="slide bg-blue">
+            <h3>(2) 디자인과 스타일 수정하기</h3>
+            <h2>원하는 디자인으로<br>수정하기</h2>
+            <div class="prompt-box">
+                <code>웹사이트 디자인과 스타일을 첨부한 이미지처럼 바꿔줘.</code>
+            </div>
+        </section>
+
+        <!-- 10. 고객 후기 섹션 -->
+        <section class="slide bg-green">
+            <h3>(3) [예시] 고객 후기 섹션 추가하기</h3>
+            <div class="prompt-box">
+                <code>[섹션 이름] 섹션 아래에 고객사의 후기 섹션을 추가해줘.</code>
+            </div>
+        </section>
+
+        <!-- 11. 팀 구성 섹션 -->
+        <section class="slide bg-dark">
+            <h3>팀 구성 섹션 추가하기</h3>
+            <div class="prompt-box">
+                <code>[   ] 섹션 아래쪽에 팀 구성 섹션을 넣어줘.
+
+우리 팀은 총 4명이야.</code>
+            </div>
+        </section>
+
+        <!-- 12. 구글 폰트 -->
+        <section class="slide bg-blue">
+            <div class="step-badge">4</div>
+            <h2>구글 폰트 추가하기</h2>
+            <p>Google Fonts에서 원하는 폰트를 찾아<br>적용할 수 있어요</p>
+        </section>
+
+        <!-- 13. 폰트 변경 프롬프트 -->
+        <section class="slide bg-dark">
+            <h3>폰트 변경 프롬프트</h3>
+            <div class="prompt-box">
+                <code>OOO폰트로 바꿔줘.</code>
+            </div>
+            <div class="prompt-box" style="margin-top: 20px;">
+                <code>아이콘을 바꿔줘.</code>
+            </div>
+        </section>
+
+        <!-- 14. 이미지 등록 -->
+        <section class="slide bg-blue">
+            <div class="step-badge">5</div>
+            <h2>이미지 등록하기</h2>
+            <p>Unsplash 등에서 무료 이미지를 가져와<br>웹사이트에 추가합니다</p>
+        </section>
+
+        <!-- 15. 이미지 등록 방법 -->
+        <section class="slide bg-dark">
+            <h3>이미지 등록 방법</h3>
+            <div class="callout">
+                퍼가기 → 직접 링크 → 링크 복사<br>
+                (Canvas에 링크 붙여넣기 후)
+            </div>
+            <div class="prompt-box">
+                <code>이 사진을 [      ] 섹션 아래에 넣어줘.</code>
+            </div>
+        </section>
+
+        <!-- 16. 셀카 → 프로필 -->
+        <section class="slide bg-purple">
+            <div class="step-badge">6</div>
+            <h2>셀카를 전문 프로필<br>사진으로 만들기</h2>
+            <p>AI가 셀카를 스튜디오 촬영 느낌의<br>프로필 사진으로 변환합니다</p>
+        </section>
+
+        <!-- 17. 프로필 사진 프롬프트 1 -->
+        <section class="slide bg-dark">
+            <h3>프로필 사진 프롬프트 (1/2)</h3>
+            <div class="prompt-box" style="font-size: 14px;">
+                <code>너는 20년 경력의 프로 스튜디오 포트레이트 사진작가야.
+
+이 셀카 이미지를 전문 스튜디오에서 촬영한 고급 프로필 사진처럼 수정해줘.
+
+인물의 얼굴 특징, 비율, 표정, 정체성은 그대로 유지하고,
+과도한 미화나 성형처럼 보이는 수정은 하지 마.
+
+의상은 기존 셀카의 옷을 사용하지 말고,
+깔끔하고 전문적인 비즈니스 프로필용 의상으로 변경해줘.</code>
+            </div>
+        </section>
+
+        <!-- 18. 프로필 사진 프롬프트 2 -->
+        <section class="slide bg-dark">
+            <h3>프로필 사진 프롬프트 (2/2)</h3>
+            <div class="prompt-box" style="font-size: 14px;">
+                <code>상의는 단정한 화이트 또는 아이보리 셔츠,
+그 위에 심플한 블랙 또는 네이비 컬러의 재킷을 착용한 모습으로.
+
+조명은 부드러운 소프트박스 키라이트와 은은한 필라이트를 사용.
+
+배경은 연한 회색 또는 밝은 베이지의 미니멀한 스튜디오 배경.
+
+카메라는 85mm 렌즈로 촬영한 것처럼 왜곡 없는 자연스러운 얼굴 비율.
+
+전체 분위기는 신뢰감 있고 전문적인 비즈니스 프로필 사진 느낌으로.</code>
+            </div>
+        </section>
+
+        <!-- 19. 히어로 섹션 -->
+        <section class="slide bg-blue">
+            <div class="step-badge">7</div>
+            <h2>히어로 섹션 효과 추가하기</h2>
+            <div class="prompt-box">
+                <code>히어로 섹션이 심심해.
+
+화려한 효과가 없을까? 5개 정도 추천해줘.</code>
+            </div>
+        </section>
+
+        <!-- 20. 고객 문의 (1) -->
+        <section class="slide bg-green">
+            <div class="step-badge">8</div>
+            <h2>고객 문의 추가하기</h2>
+            <h3>방법 1: 구글 Forms 활용</h3>
+            <p>구글 폼즈에서 설문을 만들어<br>버튼에 링크로 연결합니다</p>
+        </section>
+
+        <!-- 21. 구글 폼 프롬프트 -->
+        <section class="slide bg-dark">
+            <h3>구글 폼 설문 만들기</h3>
+            <div class="prompt-box">
+                <code>고객이 내 홈페이지에 들어와 강의를 문의할 수 있게 설문을 만들어줘.</code>
+            </div>
+        </section>
+
+        <!-- 22. 버튼 링크 연결 -->
+        <section class="slide bg-dark">
+            <h3>교육문의 버튼에 링크 걸기</h3>
+            <p style="margin-bottom: 20px;">구글 설문에서: 게시 → URL 복사</p>
+            <div class="prompt-box">
+                <code>(URL 붙여넣기 후)
+----
+"교육문의하기 버튼에 이 링크를 걸어줘."</code>
+            </div>
+        </section>
+
+        <!-- 23. 카카오톡 연결 -->
+        <section class="slide bg-purple">
+            <div class="step-badge">9</div>
+            <h2>카카오톡 링크 연결하기</h2>
+            <ul>
+                <li>나의 카카오톡 오픈 프로필을 만드세요</li>
+                <li>Canvas에서 카카오톡 문의하기를 추가 요청</li>
+            </ul>
+        </section>
+
+        <!-- 24. 카카오톡 프롬프트 -->
+        <section class="slide bg-dark">
+            <h3>카카오톡 버튼 추가 프롬프트</h3>
+            <div class="prompt-box">
+                <code>나의 웹사이트 우측 하단에 카카오톡 문의하기 CTA 버튼을 만들어줘.
+
+나의 카카오톡 링크는 "   "야.
+
+카카오톡 버튼을 눌렀을 때 링크로 연결되게 해줘.</code>
+            </div>
+        </section>
+
+        <!-- 25. Resend (참고) -->
+        <section class="slide bg-dark">
+            <div class="badge">참고</div>
+            <h2>교육 문의 추가 (2)<br>Resend 기능 사용</h2>
+            <p>폼을 통해 관리자 이메일로<br>메일이 자동 발송되게 설정</p>
+        </section>
+
+        <!-- 26. Resend 설정 -->
+        <section class="slide bg-dark">
+            <h3>Resend 회원가입 및 API 키 발급</h3>
+            <ul>
+                <li>Resend 웹사이트(resend.com) 가입</li>
+                <li>대시보드 → API Keys 이동</li>
+                <li>Create API Key 클릭</li>
+                <li>생성된 API 키 복사하여 저장</li>
+            </ul>
+            <div class="callout" style="margin-top: 20px;">
+                보안상 API 키는 한 번만 보여지므로<br>반드시 바로 복사해 두세요!
+            </div>
+        </section>
+
+        <!-- 27. Resend 프롬프트 -->
+        <section class="slide bg-dark">
+            <h3>Resend 이메일 발송 프롬프트</h3>
+            <div class="prompt-box">
+                <code>[교육 문의] 폼을 통해 관리자 이메일(본인 이메일 주소)로 메일이 발송되게 해줘.
+
+Resend 기능을 사용해줘</code>
+            </div>
+        </section>
+
+        <!-- 28. Netlify 배포 -->
+        <section class="slide bg-blue">
+            <div class="step-badge">🚀</div>
+            <h2>Netlify로<br>웹사이트 배포하기</h2>
+            <p>만든 웹사이트를 무료로<br>인터넷에 공개합니다</p>
+        </section>
+
+        <!-- 29. 배포 단계 -->
+        <section class="slide bg-dark">
+            <h3>Netlify 배포 단계</h3>
+            <ul>
+                <li>제미나이에서 HTML 파일 다운로드</li>
+                <li>Netlify(netlify.com) 가입</li>
+                <li>Sites → Deploy manually</li>
+                <li>HTML 파일 드래그 앤 드롭</li>
+                <li>나만의 URL 완성!</li>
+            </ul>
+        </section>
+
+        <!-- 30. 마무리 -->
+        <section class="slide bg-blue">
+            <h1>🎉 수고하셨습니다!</h1>
+            <p style="font-size: 24px; margin: 30px 0;">강의자료 다시 보기</p>
+            <div class="prompt-box" style="text-align: center; border-left: none; border-radius: 12px;">
+                <a href="https://bit.ly/inje-vibe2612" target="_blank" style="color: #4facfe; text-decoration: none; font-size: 28px; font-weight: 700;">
+                    bit.ly/inje-vibe2612
+                </a>
+            </div>
+            <p style="margin-top: 50px; opacity: 0.5;">© 2026 에듀씽킹랩</p>
+        </section>
+
+    </div>
+
     <script>
-        Reveal.initialize({
-            hash: true,
-            slideNumber: true,
-            progress: true,
-            center: true,
-            transition: 'slide',
-            backgroundTransition: 'fade'
+        let currentSlide = 0;
+        const container = document.getElementById('slides');
+        const slides = container.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('totalSlides').textContent = totalSlides;
+        
+        function updateSlide() {
+            container.style.transform = `translateX(-${currentSlide * 100}vw)`;
+            document.getElementById('currentSlide').textContent = currentSlide + 1;
+            document.getElementById('progress').style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+        }
+        
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+        
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevSlide();
+            }
         });
+        
+        // Touch support
+        let touchStartX = 0;
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.touches[0].clientX;
+        });
+        
+        document.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].clientX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) nextSlide();
+                else prevSlide();
+            }
+        });
+        
+        updateSlide();
     </script>
 </body>
 </html>
